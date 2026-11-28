@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Sânyla &amp; Daniel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400;1,6..96,500&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Conceito: um verão italiano ao entardecer. A página muda de cor conforme a luz do dia passa enquanto você rola. */
+        :root {
+            --night: #0c1b26;
+            --wine: #2b1023;
+            --sea: #0f3a4a;
+            --dusk: #4a2331;
+            --coral: #ff8a65;
+            --limone: #f3d86b;
+            --rose: #f6c9c2;
+            --ink: #fdf3e4;
+            --bg: var(--night);
+            --display: "Bodoni Moda", "Didot", Georgia, serif;
+            --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+            --glass: rgba(255, 243, 228, .09);
+            --glass-line: rgba(255, 243, 228, .22);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            color-scheme: dark
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--body);
+            font-weight: 300;
+            line-height: 1.65;
+            overflow-x: hidden;
+            transition: background 1.4s ease;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px));
+        }
+
+        body::after {
+            /* grão de filme */
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .07;
+            z-index: 50;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        }
+
+        ::selection {
+            background: var(--coral);
+            color: var(--night)
+        }
+
+        a {
+            color: inherit
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        section {
+            padding: clamp(5rem, 12vh, 9rem) 0;
+            position: relative
+        }
+
+        .eyebrow {
+            font-size: .74rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: var(--limone);
+            margin-bottom: 1.2rem
+        }
+
+        h2 {
+            font-family: var(--display);
+            font-weight: 500;
+            font-size: clamp(2.1rem, 6vw, 4rem);
+            line-height: 1.08;
+            text-wrap: balance;
+            margin-bottom: 1.5rem
+        }
+
+        h2 em {
+            font-style: italic;
+            color: var(--coral)
+        }
+
+        p {
+            max-width: 60ch
+        }
+
+        /* ---------- NAV DE VIDRO ---------- */
+        nav {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 0px) + 14px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 40;
+            display: flex;
+            gap: .2rem;
+            padding: .35rem;
+            border-radius: 999px;
+            background: var(--glass);
+            border: 1px solid var(--glass-line);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            backdrop-filter: blur(22px) saturate(180%);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
+            max-width: calc(100vw - 24px);
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: .82rem;
+            padding: .55rem 1rem;
+            border-radius: 999px;
+            color: rgba(253, 243, 228, .78);
+            transition: background .3s, color .3s;
+            white-space: nowrap;
+        }
+
+        nav a:hover,
+        nav a.on {
+            background: rgba(255, 243, 228, .16);
+            color: #fff
+        }
+
+        @media(max-width:520px) {
+            nav a {
+                padding: .5rem .62rem;
+                font-size: .74rem
+            }
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            padding-top: 7rem
+        }
+
+        .hero .sun {
+            position: absolute;
+            right: -8vw;
+            top: 12vh;
+            width: min(62vw, 520px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffe9a8, var(--coral) 55%, #d9506a 100%);
+            filter: blur(1px);
+            opacity: .9;
+            box-shadow: 0 0 140px 30px rgba(255, 138, 101, .35);
+            animation: float 9s ease-in-out infinite;
+            max-width: 100%;
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-22px)
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--display);
+            font-weight: 400;
+            font-style: italic;
+            font-size: clamp(3.2rem, 13vw, 9.5rem);
+            line-height: .95;
+            letter-spacing: -.02em;
+            position: relative;
+        }
+
+        .hero h1 span {
+            display: block
+        }
+
+        .hero h1 .amp {
+            font-style: normal;
+            color: var(--limone);
+            font-size: .55em;
+            margin: .1em 0 .1em .6em
+        }
+
+        .hero .sub {
+            margin-top: 2rem;
+            font-size: 1.05rem;
+            color: var(--rose);
+            position: relative
+        }
+
+        .hero .cue {
+            margin-top: 3rem;
+            font-size: .74rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            opacity: .7;
+            position: relative
+        }
+
+        /* ---------- CONTADOR ---------- */
+        .counter {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(.5rem, 2vw, 1.2rem);
+            margin-top: 2.5rem
+        }
+
+        .cell {
+            padding: clamp(1rem, 3vw, 1.8rem) .5rem;
+            text-align: center;
+            border-radius: 22px;
+            background: var(--glass);
+            border: 1px solid var(--glass-line);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+        }
+
+        .cell b {
+            display: block;
+            font-family: var(--display);
+            font-weight: 500;
+            font-size: clamp(1.8rem, 7vw, 4rem);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            color: var(--limone)
+        }
+
+        .cell small {
+            display: block;
+            margin-top: .5rem;
+            font-size: .68rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            opacity: .75
+        }
+
+        .since {
+            margin-top: 1.4rem;
+            color: var(--rose)
+        }
+
+        /* ---------- LINHA DO TEMPO ---------- */
+        .timeline {
+            list-style: none;
+            margin-top: 3rem;
+            border-left: 1px solid var(--glass-line);
+            padding-left: clamp(1.2rem, 4vw, 2.5rem);
+            display: grid;
+            gap: 3rem
+        }
+
+        .timeline li {
+            position: relative
+        }
+
+        .timeline li::before {
+            content: "";
+            position: absolute;
+            left: calc(-1 * clamp(1.2rem, 4vw, 2.5rem) - 5px);
+            top: .55rem;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--coral);
+            box-shadow: 0 0 0 6px rgba(255, 138, 101, .18)
+        }
+
+        .timeline time {
+            font-size: .74rem;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: var(--limone)
+        }
+
+        .timeline h3 {
+            font-family: var(--display);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            margin: .3rem 0 .5rem
+        }
+
+        /* ---------- GALERIA ---------- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(.7rem, 2vw, 1.4rem);
+            margin-top: 3rem
+        }
+
+        .tile {
+            position: relative;
+            border-radius: 26px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            background: var(--sea);
+            transform-style: preserve-3d;
+            transition: transform .25s ease, box-shadow .4s;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+        }
+
+        .tile:nth-child(3n+2) {
+            margin-top: 2.2rem
+        }
+
+        .tile img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            background: var(--wine);
+            border-radius: inherit;
+        }
+
+        .tile figcaption {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            padding: .55rem .8rem;
+            border-radius: 14px;
+            font-size: .76rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-line);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+        }
+
+        .note {
+            margin-top: 1.6rem;
+            font-size: .82rem;
+            opacity: .65
+        }
+
+        @media(max-width:720px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .tile:nth-child(3n+2) {
+                margin-top: 0
+            }
+
+            .tile:nth-child(even) {
+                margin-top: 1.6rem
+            }
+        }
+
+        /* ---------- MÚSICA ---------- */
+        .player {
+            display: flex;
+            gap: clamp(1.2rem, 4vw, 3rem);
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+            padding: clamp(1.2rem, 4vw, 2.5rem);
+            border-radius: 32px;
+            background: var(--glass);
+            border: 1px solid var(--glass-line);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+        }
+
+        .vinyl {
+            width: min(220px, 60vw);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            flex: none;
+            position: relative;
+            background: repeating-radial-gradient(circle, #111 0 2px, #1b1b1f 2px 4px);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
+            animation: spin 7s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl::before {
+            content: "";
+            position: absolute;
+            inset: 34%;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--limone), var(--coral));
+        }
+
+        .vinyl::after {
+            content: "";
+            position: absolute;
+            inset: 48.5%;
+            border-radius: 50%;
+            background: var(--night)
+        }
+
+        .vinyl.play {
+            animation-play-state: running
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .player h3 {
+            font-family: var(--display);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            line-height: 1.1
+        }
+
+        .player .art {
+            color: var(--rose);
+            margin: .3rem 0 1.3rem
+        }
+
+        .btns {
+            display: flex;
+            gap: .7rem;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 500;
+            font-size: .9rem;
+            padding: .85rem 1.5rem;
+            border-radius: 999px;
+            border: 1px solid var(--glass-line);
+            color: var(--ink);
+            background: var(--glass);
+            transition: transform .25s, background .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 243, 228, .18)
+        }
+
+        .btn.main {
+            background: linear-gradient(135deg, var(--coral), #ff6f91);
+            color: var(--night);
+            border: 0
+        }
+
+        .btn:focus-visible,
+        nav a:focus-visible {
+            outline: 2px solid var(--limone);
+            outline-offset: 3px
+        }
+
+        /* ---------- CARTA ---------- */
+        .letter {
+            max-width: 640px;
+            margin-top: 2.5rem;
+            font-family: var(--display);
+            font-size: clamp(1.25rem, 3.4vw, 1.7rem);
+            line-height: 1.6;
+            font-weight: 400
+        }
+
+        .letter p {
+            margin-bottom: 1.4rem;
+            max-width: none
+        }
+
+        .letter .sig {
+            font-style: italic;
+            color: var(--coral);
+            text-align: right
+        }
+
+        .reveal {
+            margin-top: 3rem;
+            text-align: center
+        }
+
+        .surprise {
+            display: none;
+            margin-top: 2rem;
+            font-family: var(--display);
+            font-style: italic;
+            font-size: clamp(2rem, 7vw, 4.5rem);
+            line-height: 1.1;
+            text-align: center;
+            color: var(--limone)
+        }
+
+        .surprise.open {
+            display: block;
+            animation: rise 1.2s ease both
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(.96)
+            }
+        }
+
+        #petals {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 45
+        }
+
+        footer {
+            padding: 4rem 0 6rem;
+            text-align: center;
+            font-size: .8rem;
+            opacity: .6
+        }
+
+        /* ---------- ANIMAÇÃO AO ROLAR ---------- */
+        .js .rv {
+            opacity: 0;
+            transform: translateY(34px);
+            transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .2, 1);
+            transition-delay: var(--d, 0s)
+        }
+
+        .js .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        /* cursor de luz (só desktop) */
+        .glow {
+            position: fixed;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(255, 138, 101, .20), transparent 65%);
+            left: -999px;
+            top: -999px;
+            transition: opacity .4s
+        }
+
+        @media(hover:none) {
+            .glow {
+                display: none
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+
+            .js .rv {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glow" id="glow"></div>
+    <canvas id="petals"></canvas>
+
+    <nav aria-label="Navegação">
+        <a href="#inicio" class="on">Início</a>
+        <a href="#tempo">Nós</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#musica">Música</a>
+        <a href="#carta">Carta</a>
+    </nav>
+
+    <main>
+        <!-- INÍCIO -->
+        <section class="hero" id="inicio" data-mood="night">
+            <div class="sun" aria-hidden="true"></div>
+            <div class="wrap">
+                <h1 class="rv"><span>Sânyla</span><span class="amp">&amp;</span><span>Daniel</span></h1>
+                <p class="sub rv" style="--d:.2s">Um cantinho feito somente para nos meu amor.</p>
+                <p class="cue rv" style="--d:.35s">Role devagar ↓</p>
+            </div>
+        </section>
+
+        <!-- TEMPO -->
+        <section id="tempo" data-mood="wine">
+            <div class="wrap">
+                <p class="eyebrow rv">Desde 21 de novembro de 2026</p>
+                <h2 class="rv">Cada segundo <em>ao seu lado</em> já conta.</h2>
+                <div class="counter rv" id="counter" aria-live="off">
+                    <div class="cell"><b id="d">0</b><small>dias</small></div>
+                    <div class="cell"><b id="h">0</b><small>horas</small></div>
+                    <div class="cell"><b id="m">0</b><small>min</small></div>
+                    <div class="cell"><b id="s">0</b><small>seg</small></div>
+                </div>
+                <p class="since rv" id="since"></p>
+
+                <ol class="timeline">
+                    <li class="rv">
+                        <time datetime="2026-11-21">21 · 11 · 2026</time>
+                        <h3>O primeiro dia</h3>
+                        <p>Foi através da internet, um APP e uma madrugada que tudo começou. Um dia comum
+                            virou o dia que eu mais quero lembrar.</p>
+                    </li>
+                    <li class="rv">
+                        <time>Hoje</time>
+                        <h3>Ainda estamos no começo, e já é meu lar</h3>
+                        <p>Cada conversa, cada risada, cada filme assistido, e cada plano que desenvolvo
+                            já tem seu nome antes de eu até mesmo executar.</p>
+                    </li>
+                    <li class="rv">
+                        <time>Em breve</time>
+                        <h3>Páginas em branco</h3>
+                        <p>A melhor parte é saber que a maior parte da história ainda vai ser escrita, temos uns 70 anos de muita diversão, muita risadas e muito amor.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- FOTOS -->
+        <section id="fotos" data-mood="sea">
+            <div class="wrap">
+                <p class="eyebrow rv">Galeria</p>
+                <h2 class="rv">Alguns dos nossos momentos <em>especiais</em>.</h2>
+                <div class="grid" id="grid"></div>
+            </div>
+        </section>
+
+        <!-- MÚSICA -->
+        <section id="musica" data-mood="dusk">
+            <div class="wrap">
+                <p class="eyebrow rv">Trilha sonora</p>
+                <h2 class="rv">A música que <em>tem a nossa cara</em>.</h2>
+                <div class="player rv">
+                    <div class="vinyl" id="vinyl" aria-hidden="true"></div>
+                    <div>
+                        <h3>Salvatore</h3>
+                        <p class="art">Lana Del Rey</p>
+                        <div class="btns">
+                            <a class="btn main" id="play"
+                                href="https://open.spotify.com/search/Salvatore%20Lana%20Del%20Rey" target="_blank"
+                                rel="noopener">Ouvir no Spotify</a>
+                            <a class="btn" href="https://www.youtube.com/results?search_query=Lana+Del+Rey+Salvatore"
+                                target="_blank" rel="noopener">YouTube</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARTA -->
+        <section id="carta" data-mood="night">
+            <div class="wrap">
+                <p class="eyebrow rv">Pra você</p>
+                <h2 class="rv">Uma carta <em>curtinha</em>.</h2>
+                <div class="letter">
+                    <!-- EDITE: troque pelo seu texto -->
+                    <p class="rv">Sânyla,</p>
+                    <p class="rv">Faz poucos dias que a gente começou, e eu já percebi que o tempo anda diferente: passa
+                        devagar quando estamos juntos e rápido demais quando você vai embora.</p>
+                    <p class="rv">Fiz esse cantinho pra guardar o começo de nós dois. Ainda tem muita página em branco,
+                        e eu quero escrever todas ao seu lado.</p>
+                    <p class="rv">Obrigado por 21 de novembro no ano de 2026.</p>
+                    <p class="rv sig">— de seu amor eterno, Daniel Fortes</p>
+                </div>
+                <div class="reveal rv">
+                    <button class="btn main" id="open">Abrir surpresa</button>
+                    <div class="surprise" id="surprise">Eu te escolheria<br>em todos os verões e invernos.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>Desenvolvido para Sânyla Cecília <br>&copy; Não autorizada a utilização de nenhum elemento, foto ou código!</footer>
+
+    <script>
+        document.documentElement.classList.add('js');
+
+        /* ---- Revela ao rolar ---- */
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 });
+        document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+        /* ---- A cor do dia muda conforme a seção ---- */
+        const moods = { night: '#0c1b26', wine: '#2b1023', sea: '#0f3a4a', dusk: '#4a2331' };
+        const links = [...document.querySelectorAll('nav a')];
+        const mo = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) {
+                document.body.style.setProperty('--bg', moods[e.target.dataset.mood]);
+                links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+            }
+        }), { rootMargin: '-45% 0px -45% 0px' });
+        document.querySelectorAll('section[data-mood]').forEach(s => mo.observe(s));
+
+        /* ---- Contador desde 21/11/2026 ---- */
+        const start = new Date(2026, 10, 21, 0, 0, 0);
+        const pad = n => String(n).padStart(2, '0');
+        function tick() {
+            let diff = Math.max(0, Date.now() - start.getTime());
+            const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+            const h = Math.floor(diff / 36e5); diff -= h * 36e5;
+            const m = Math.floor(diff / 6e4); diff -= m * 6e4;
+            const s = Math.floor(diff / 1e3);
+            document.getElementById('d').textContent = d;
+            document.getElementById('h').textContent = pad(h);
+            document.getElementById('m').textContent = pad(m);
+            document.getElementById('s').textContent = pad(s);
+            document.getElementById('since').textContent = Date.now() < start.getTime() ? 'A contagem começa em 21/11/2026.' : 'Juntos há ' + d + ' ' + (d === 1 ? 'dia' : 'dias') + ' e contando.';
+        }
+        tick(); setInterval(tick, 1000);
+
+        /* ---- Galeria de ilustrações (fotos fictícias) ---- */
+        const scenes = [
+            { t: 'Nosso primeiro momento', img: 'assets/img/foto1.jpeg' },
+            { t: 'Um dia especial', img: 'assets/img/foto2.jpeg' },
+            { t: 'Nossas aventuras', img: 'assets/img/foto3.jpeg' },
+            { t: 'Coração juntos', img: 'assets/img/foto4.jpeg' },
+            { t: 'Momentos inesquecíveis', img: 'assets/img/foto5.jpeg' },
+            { t: 'Minha pessoa favorita', img: 'assets/img/foto6.jpeg' }
+        ];
+        const grid = document.getElementById('grid');
+        scenes.forEach((s, i) => {
+            grid.insertAdjacentHTML('beforeend', `
+                <figure class="tile rv" style="--d:${(i % 3) * .12}s">
+                    <img src="${s.img}" alt="${s.t}" loading="lazy">
+                    <figcaption>${s.t}</figcaption>
+                </figure>
+            `);
+        });
+        grid.querySelectorAll('.tile').forEach(t => io.observe(t));
+        if (matchMedia('(hover:hover)').matches) {
+            grid.querySelectorAll('.tile').forEach(t => {
+                t.addEventListener('mousemove', e => {
+                    const r = t.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+                    t.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.03)`
+                });
+                t.addEventListener('mouseleave', () => t.style.transform = '');
+            });
+        }
+
+        /* ---- Vinil gira ao clicar em ouvir ---- */
+        document.getElementById('play').addEventListener('click', () => document.getElementById('vinyl').classList.add('play'));
+
+        /* ---- Luz que segue o cursor ---- */
+        const glow = document.getElementById('glow');
+        addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px' } });
+
+        /* ---- Surpresa: chuva de pétalas ---- */
+        const cv = document.getElementById('petals'), cx2 = cv.getContext('2d');
+        let petals = [], run = false;
+        function size() { cv.width = innerWidth; cv.height = innerHeight }
+        size(); addEventListener('resize', size);
+        function loop() {
+            cx2.clearRect(0, 0, cv.width, cv.height);
+            petals.forEach(p => {
+                p.y += p.v; p.x += Math.sin((p.y + p.o) / 40) * .8; p.r += p.s;
+                cx2.save(); cx2.translate(p.x, p.y); cx2.rotate(p.r); cx2.fillStyle = p.c; cx2.globalAlpha = .85;
+                cx2.beginPath(); cx2.ellipse(0, 0, p.z, p.z * .55, 0, 0, 7); cx2.fill(); cx2.restore();
+            });
+            petals = petals.filter(p => p.y < cv.height + 20);
+            if (petals.length) { requestAnimationFrame(loop) } else { run = false; cx2.clearRect(0, 0, cv.width, cv.height) }
+        }
+        document.getElementById('open').addEventListener('click', () => {
+            document.getElementById('surprise').classList.add('open');
+            if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+            const cols = ['#ff8a65', '#f3d86b', '#f6c9c2', '#ff6f91'];
+            for (let i = 0; i < 120; i++)petals.push({ x: Math.random() * cv.width, y: -Math.random() * cv.height * .8, v: 1 + Math.random() * 2.2, z: 5 + Math.random() * 7, r: Math.random() * 6, s: (Math.random() - .5) * .08, o: Math.random() * 100, c: cols[i % 4] });
+            if (!run) { run = true; loop() }
+        });
+    </script>
+</body>
+
+</html>
